@@ -406,7 +406,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
   </div>
 
   <div style="max-width:1100px;margin:0 auto;padding:40px 40px 0;">
-    <img src="https://i.ibb.co/Ldrn38yy/Coyotes-Menu-Board-V3-2026.png" alt="Coyotes Menu Board V3 2026" style="width:100%;height:auto;display:block;border-radius:12px;" loading="lazy" decoding="async">
+    <img data-src="https://i.ibb.co/Ldrn38yy/Coyotes-Menu-Board-V3-2026.png" alt="Coyotes Menu Board V3 2026" style="width:100%;height:auto;display:block;border-radius:12px;" decoding="async">
   </div>
 
   <div class="menu-section">
@@ -527,7 +527,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
     <div class="package-cards">
       <div class="package-card">
         <div class="package-card-img">
-          <img src="https://i.ibb.co/fzhvKp9g/Taco-bar.jpg" alt="Taco Bar" loading="lazy" decoding="async">
+          <img data-src="https://i.ibb.co/fzhvKp9g/Taco-bar.jpg" alt="Taco Bar" decoding="async">
           <div class="package-card-img-overlay"></div>
           <div class="package-card-img-title"><h3>Taco Bar</h3></div>
         </div>
@@ -537,7 +537,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
       </div>
       <div class="package-card">
         <div class="package-card-img">
-          <img src="https://i.ibb.co/27wy8MJP/Nacho-Bar.jpg" alt="Nacho Bar" loading="lazy" decoding="async">
+          <img data-src="https://i.ibb.co/27wy8MJP/Nacho-Bar.jpg" alt="Nacho Bar" decoding="async">
           <div class="package-card-img-overlay"></div>
           <div class="package-card-img-title"><h3>Nacho Bar</h3></div>
         </div>
@@ -547,7 +547,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
       </div>
       <div class="package-card">
         <div class="package-card-img">
-          <img src="https://i.ibb.co/kfzWYN0/Fajita-Bar.jpg" alt="Fajita Bar" loading="lazy" decoding="async">
+          <img data-src="https://i.ibb.co/kfzWYN0/Fajita-Bar.jpg" alt="Fajita Bar" decoding="async">
           <div class="package-card-img-overlay"></div>
           <div class="package-card-img-title"><h3>Fajita Bar</h3></div>
         </div>
@@ -590,7 +590,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
 <!-- ===== ABOUT ===== -->
 <section id="about">
   <div class="about-hero-section">
-    <img class="about-hero-section-bg" src="https://i.ibb.co/fbtYYVW/About-us-image.jpg" alt="About Coyote Express" loading="lazy" decoding="async">
+    <img class="about-hero-section-bg" data-src="https://i.ibb.co/fbtYYVW/About-us-image.jpg" alt="About Coyote Express" decoding="async">
     <div class="about-hero-overlay"></div>
     <h1>About Us</h1>
     <h2>Coyote Express In Hiram</h2>
@@ -695,6 +695,13 @@ function updateNav() {
 }
 window.addEventListener('scroll', updateNav);
 
+function hydrateImages(id) {
+  document.querySelectorAll('#' + id + ' img[data-src]').forEach(function(img) {
+    img.src = img.getAttribute('data-src');
+    img.removeAttribute('data-src');
+  });
+}
+
 function showPage(id) {
   var valid = ['home','menu','catering','about','jobs'];
   if (valid.indexOf(id) === -1) id = 'home';
@@ -702,6 +709,7 @@ function showPage(id) {
     s.classList.remove('active');
   });
   document.getElementById(id).classList.add('active');
+  hydrateImages(id);
   isHome = (id === 'home');
   window.scrollTo({ top: 0, behavior: 'smooth' });
   updateNav();
@@ -720,6 +728,7 @@ function loadFromHash() {
     s.classList.remove('active');
   });
   document.getElementById(id).classList.add('active');
+  hydrateImages(id);
   isHome = (id === 'home');
   updateNav();
 }
