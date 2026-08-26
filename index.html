@@ -60,7 +60,7 @@ section.active{display:block;}
 .hero-content h1{font-family:'Chango',sans-serif;font-size:clamp(2.4rem,6vw,5rem);color:#fff;text-transform:uppercase;letter-spacing:2px;line-height:1.1;text-shadow:2px 2px 8px rgba(0,0,0,.5);}
 .hero-content h1 span{color:var(--yellow);}
 .hero-desc{color:rgba(255,255,255,.88);font-size:1.15rem;max-width:580px;line-height:1.6;margin-bottom:32px;margin-top:16px;}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.hero-btns,.cta-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
 
 /* HOME CATERING SPLIT */
 .catering-spacer-top{background:var(--yellow);height:18px;}
@@ -317,7 +317,7 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
       <p class="hero-desc">Coyote Express brings bold, authentic Mexican flavor to Hiram. Craft your own meal your way, fresh every time.</p>
       <div class="hero-btns">
         <a href="tel:+13309774006" class="btn-primary">Call Us</a>
-        <a onclick="showPage('menu')" class="btn-outline">View Menu</a>
+        <a href="https://order.online/store/-42650483?hideModal=true" target="_blank" rel="noopener" class="btn-outline">Order Online</a>
       </div>
     </div>
   </div>
@@ -496,7 +496,10 @@ footer{background:#000;color:#fff;padding:60px 40px 30px;}
   <div class="menu-cta">
     <h2>Ready to Order?</h2>
     <p>Call us to place your order or ask about daily specials and pickup options.</p>
-    <a href="tel:+13309774006" class="btn-white">Call Us Now</a>
+    <div class="cta-btns">
+      <a href="tel:+13309774006" class="btn-white">Call Us Now</a>
+      <a href="https://order.online/store/-42650483?hideModal=true" target="_blank" rel="noopener" class="btn-outline">Order Online</a>
+    </div>
   </div>
 </section>
 
